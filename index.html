@@ -1,0 +1,2695 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>刻意成长七阶表 Pro | Skill-Matrix Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=MiSans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'MiSans';
+            src: url('https://cdn.jsdelivr.net/npm/misans@4.0.0/lib/Normal/MiSans-Regular.min.css');
+            font-weight: 400;
+        }
+        @font-face {
+            font-family: 'MiSans';
+            src: url('https://cdn.jsdelivr.net/npm/misans@4.0.0/lib/Normal/MiSans-Medium.min.css');
+            font-weight: 500;
+        }
+        @font-face {
+            font-family: 'MiSans';
+            src: url('https://cdn.jsdelivr.net/npm/misans@4.0.0/lib/Normal/MiSans-Semibold.min.css');
+            font-weight: 600;
+        }
+        @font-face {
+            font-family: 'MiSans';
+            src: url('https://cdn.jsdelivr.net/npm/misans@4.0.0/lib/Normal/MiSans-Bold.min.css');
+            font-weight: 700;
+        }
+    </style>
+    <style>
+        /* ========== 设计系统变量 ========== */
+        :root {
+            /* 深色主题 */
+            --color-bg-primary: #0F172A;
+            --color-bg-secondary: #1E1B4B;
+            --color-bg-card: rgba(30, 27, 75, 0.6);
+            --color-bg-glass: rgba(255, 255, 255, 0.05);
+            
+            --color-accent-primary: #8B5CF6;
+            --color-accent-secondary: #6366F1;
+            --color-accent-tertiary: #A78BFA;
+            
+            --color-success: #10B981;
+            --color-success-light: #34D399;
+            --color-danger: #F43F5E;
+            --color-danger-light: #FB7185;
+            --color-warning: #F97316;
+            
+            --color-text-primary: #FFFFFF;
+            --color-text-secondary: rgba(255, 255, 255, 0.7);
+            --color-text-tertiary: rgba(255, 255, 255, 0.4);
+            --color-text-disabled: rgba(255, 255, 255, 0.25);
+            
+            --spacing-xs: 4px;
+            --spacing-sm: 8px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            --spacing-2xl: 48px;
+            
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+            
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.15);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --shadow-glow: 0 0 40px rgba(139, 92, 246, 0.3);
+            --shadow-success: 0 0 20px rgba(16, 185, 129, 0.4);
+            --shadow-danger: 0 0 20px rgba(244, 63, 94, 0.4);
+            
+            --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* 浅色主题 */
+        [data-theme="light"] {
+            --color-bg-primary: #F8FAFC;
+            --color-bg-secondary: #EEF2FF;
+            --color-bg-card: rgba(255, 255, 255, 0.9);
+            --color-bg-glass: rgba(0, 0, 0, 0.03);
+            
+            --color-text-primary: #1E293B;
+            --color-text-secondary: rgba(30, 41, 59, 0.7);
+            --color-text-tertiary: rgba(30, 41, 59, 0.5);
+            --color-text-disabled: rgba(30, 41, 59, 0.3);
+            
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        /* ========== 基础重置 ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: 'MiSans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: var(--color-bg-primary);
+            color: var(--color-text-primary);
+            min-height: 100vh;
+            line-height: 1.5;
+            overflow-x: hidden;
+            position: relative;
+            transition: background var(--transition-slow), color var(--transition-slow);
+        }
+
+        /* 背景图片 */
+        .bg-image {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            transition: opacity var(--transition-slow);
+        }
+
+        .bg-default {
+            background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80');
+        }
+
+        .bg-sunrise {
+            background-image: url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1920&q=80');
+        }
+
+        .bg-mountain {
+            background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920&q=80');
+        }
+
+        .bg-ocean {
+            background-image: url('https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=1920&q=80');
+        }
+
+        .bg-forest {
+            background-image: url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=1920&q=80');
+        }
+
+        /* 毛玻璃遮罩 */
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.5) 0%, rgba(30, 27, 75, 0.35) 50%, rgba(15, 23, 42, 0.55) 100%);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+            transition: background var(--transition-slow);
+        }
+
+        [data-theme="light"] .bg-overlay {
+            background: linear-gradient(180deg, rgba(248, 250, 252, 0.7) 0%, rgba(238, 242, 255, 0.6) 50%, rgba(248, 250, 252, 0.75) 100%);
+        }
+
+        /* 背景装饰 */
+        .bg-decoration {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.3;
+        }
+
+        .bg-orb-1 {
+            width: 600px;
+            height: 600px;
+            background: linear-gradient(135deg, #8B5CF6, #6366F1);
+            top: -200px;
+            right: -200px;
+        }
+
+        .bg-orb-2 {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, #F43F5E, #F97316);
+            bottom: -150px;
+            left: -150px;
+            opacity: 0.2;
+        }
+
+        /* 主容器 */
+        .app-container {
+            position: relative;
+            z-index: 1;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: var(--spacing-md);
+            min-height: 100vh;
+        }
+
+        @media (min-width: 768px) {
+            .app-container {
+                max-width: 800px;
+                padding: var(--spacing-xl);
+            }
+        }
+
+        /* ========== 头部导航 ========== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-md) 0;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary));
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .brand-text h1 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-text p {
+            font-size: 11px;
+            color: var(--color-text-tertiary);
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+            align-items: center;
+        }
+
+        /* 设置按钮 */
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border: none;
+            border-radius: var(--radius-sm);
+            background: var(--color-bg-glass);
+            color: var(--color-text-secondary);
+            font-size: 16px;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--color-text-primary);
+        }
+
+        /* 周导航 */
+        .week-nav {
+            display: flex;
+            gap: var(--spacing-xs);
+        }
+
+        .week-nav-btn {
+            width: 36px;
+            height: 36px;
+            border: none;
+            border-radius: var(--radius-sm);
+            background: var(--color-bg-glass);
+            color: var(--color-text-tertiary);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            backdrop-filter: blur(10px);
+        }
+
+        .week-nav-btn.active {
+            background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary));
+            color: white;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .week-nav-btn:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--color-text-secondary);
+        }
+
+        /* ========== 统计卡片 ========== */
+        .stats-card {
+            background: var(--color-bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stats-info {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xs);
+        }
+
+        .stats-date {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+            font-weight: 500;
+        }
+
+        .stats-week {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--color-accent-tertiary), #C4B5FD);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stats-progress {
+            display: flex;
+            gap: var(--spacing-lg);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .stat-value.success {
+            color: var(--color-success);
+            text-shadow: var(--shadow-success);
+        }
+
+        .stat-value.danger {
+            color: var(--color-danger);
+            text-shadow: var(--shadow-danger);
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--color-text-tertiary);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* ========== 快速操作 ========== */
+        .quick-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .quick-btn {
+            flex: 1;
+            padding: var(--spacing-md);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            background: var(--color-bg-glass);
+            backdrop-filter: blur(10px);
+            color: var(--color-text-secondary);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-sm);
+        }
+
+        .quick-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--color-text-primary);
+            transform: translateY(-2px);
+        }
+
+        .quick-btn .icon {
+            font-size: 16px;
+        }
+
+        /* ========== 能力设置区 ========== */
+        .abilities-section {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .section-icon {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, var(--color-warning), #FBBF24);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+        }
+
+        .abilities-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: var(--spacing-sm);
+        }
+
+        .ability-item {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xs);
+        }
+
+        .ability-num {
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary));
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 700;
+            margin: 0 auto;
+        }
+
+        .ability-preview-icon {
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 2px;
+            opacity: 0.8;
+        }
+
+        .ability-input-wrapper {
+            position: relative;
+        }
+
+        .ability-input {
+            width: 100%;
+            padding: var(--spacing-sm);
+            padding-right: var(--spacing-sm);
+            background: var(--color-bg-glass);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-sm);
+            color: var(--color-text-primary);
+            font-size: 12px;
+            font-weight: 500;
+            text-align: center;
+            transition: all var(--transition-base);
+        }
+
+        .ability-input:focus {
+            outline: none;
+            border-color: var(--color-accent-primary);
+            background: rgba(139, 92, 246, 0.1);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+        }
+
+        .ability-input::placeholder {
+            color: var(--color-text-disabled);
+        }
+
+        /* ========== 矩阵表格 ========== */
+        .matrix-section {
+            position: relative;
+            background: var(--color-bg-card);
+            backdrop-filter: blur(20px);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        /* 彩虹轮廓背景 */
+        .matrix-section::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: calc(var(--radius-xl) + 2px);
+            background: linear-gradient(
+                135deg,
+                rgba(255, 107, 107, 0.3),
+                rgba(255, 159, 67, 0.3),
+                rgba(254, 202, 87, 0.3),
+                rgba(72, 219, 251, 0.3),
+                rgba(162, 155, 254, 0.3),
+                rgba(255, 107, 107, 0.3)
+            );
+            z-index: -1;
+            filter: blur(8px);
+            opacity: 0.6;
+        }
+
+        .matrix-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: var(--spacing-xs);
+        }
+
+        .matrix-table th {
+            padding: var(--spacing-sm);
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--color-text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .matrix-table th.ability-col {
+            text-align: left;
+            color: var(--color-text-secondary);
+        }
+
+        .matrix-table th .th-icon {
+            font-size: 16px;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .matrix-table th .th-text {
+            font-size: 10px;
+            opacity: 0.8;
+        }
+
+        .matrix-table td {
+            padding: 0;
+            vertical-align: middle;
+        }
+
+        .matrix-ability {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--color-text-primary);
+            padding: var(--spacing-sm);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            height: 52px;
+            vertical-align: middle;
+        }
+
+        .matrix-ability .ability-icon {
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        /* 操作提示 */
+        .matrix-tips {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-xl);
+            padding: var(--spacing-md);
+            margin-top: var(--spacing-md);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tip-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            font-size: 12px;
+        }
+
+        .tip-action {
+            background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary));
+            color: white;
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 11px;
+        }
+
+        .tip-result {
+            color: var(--color-text-secondary);
+        }
+
+        /* 格子状态 */
+        .cell {
+            width: 100%;
+            height: 52px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.03);
+            position: relative;
+            overflow: visible;
+        }
+
+        .cell:hover {
+            border-color: var(--color-accent-primary);
+            background: rgba(139, 92, 246, 0.1);
+            transform: scale(1.05);
+        }
+
+        /* 每行不同颜色 - 打钩状态 */
+        .cell.checked {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: var(--shadow-success);
+        }
+
+        /* 能力行颜色 - 第1行 红橙色 */
+        tr:nth-child(1) .cell.checked {
+            background: linear-gradient(135deg, #FF6B6B, #FF8E8E);
+        }
+        tr:nth-child(1) .cell.crossed {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.3), rgba(255, 142, 142, 0.3));
+            border-color: rgba(255, 107, 107, 0.5);
+        }
+
+        /* 能力行颜色 - 第2行 橙黄色 */
+        tr:nth-child(2) .cell.checked {
+            background: linear-gradient(135deg, #FF9F43, #FFBE76);
+        }
+        tr:nth-child(2) .cell.crossed {
+            background: linear-gradient(135deg, rgba(255, 159, 67, 0.3), rgba(255, 190, 118, 0.3));
+            border-color: rgba(255, 159, 67, 0.5);
+        }
+
+        /* 能力行颜色 - 第3行 黄色 */
+        tr:nth-child(3) .cell.checked {
+            background: linear-gradient(135deg, #FECA57, #FFDD67);
+        }
+        tr:nth-child(3) .cell.crossed {
+            background: linear-gradient(135deg, rgba(254, 202, 87, 0.3), rgba(255, 221, 103, 0.3));
+            border-color: rgba(254, 202, 87, 0.5);
+        }
+
+        /* 能力行颜色 - 第4行 绿色 */
+        tr:nth-child(4) .cell.checked {
+            background: linear-gradient(135deg, #1DD1A1, #55EFC4);
+        }
+        tr:nth-child(4) .cell.crossed {
+            background: linear-gradient(135deg, rgba(29, 209, 161, 0.3), rgba(85, 239, 196, 0.3));
+            border-color: rgba(29, 209, 161, 0.5);
+        }
+
+        /* 能力行颜色 - 第5行 青色 */
+        tr:nth-child(5) .cell.checked {
+            background: linear-gradient(135deg, #48DBFB, #74E7FF);
+        }
+        tr:nth-child(5) .cell.crossed {
+            background: linear-gradient(135deg, rgba(72, 219, 251, 0.3), rgba(116, 231, 255, 0.3));
+            border-color: rgba(72, 219, 251, 0.5);
+        }
+
+        /* 能力行颜色 - 第6行 蓝色 */
+        tr:nth-child(6) .cell.checked {
+            background: linear-gradient(135deg, #5F9DF7, #82B1FF);
+        }
+        tr:nth-child(6) .cell.crossed {
+            background: linear-gradient(135deg, rgba(95, 157, 247, 0.3), rgba(130, 177, 255, 0.3));
+            border-color: rgba(95, 157, 247, 0.5);
+        }
+
+        /* 能力行颜色 - 第7行 紫色 */
+        tr:nth-child(7) .cell.checked {
+            background: linear-gradient(135deg, #A29BFE, #C4B5FD);
+        }
+        tr:nth-child(7) .cell.crossed {
+            background: linear-gradient(135deg, rgba(162, 155, 254, 0.3), rgba(196, 181, 253, 0.3));
+            border-color: rgba(162, 155, 254, 0.5);
+        }
+
+        /* 默认样式（用于少于7行的情况） */
+        .cell.crossed {
+            border: 1px solid rgba(244, 63, 94, 0.5);
+        }
+
+        .cell.has-note::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 6px;
+            height: 6px;
+            background: #FBBF24;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #FBBF24;
+        }
+
+        /* 粒子效果容器 */
+        .particle-container {
+            position: absolute;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            animation: particle-fly 0.8s ease-out forwards;
+        }
+
+        @keyframes particle-fly {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0);
+            }
+        }
+
+        /* ========== 操作按钮 ========== */
+        .actions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-md) var(--spacing-lg);
+            border: none;
+            border-radius: var(--radius-lg);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .btn-primary {
+            grid-column: span 2;
+            background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary));
+            color: white;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 50px rgba(139, 92, 246, 0.5);
+        }
+
+        .btn-secondary {
+            background: var(--color-bg-glass);
+            color: var(--color-text-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--color-text-primary);
+        }
+
+        /* ========== 历史记录 ========== */
+        .history-section {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--spacing-sm);
+        }
+
+        .history-card {
+            background: var(--color-bg-glass);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-md);
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .history-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .history-card.active {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(99, 102, 241, 0.3));
+            border-color: var(--color-accent-primary);
+        }
+
+        .history-week {
+            font-size: 11px;
+            color: var(--color-text-tertiary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .history-count {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--color-success);
+        }
+
+        .history-card.active .history-week {
+            color: var(--color-text-secondary);
+        }
+
+        /* ========== 工具缘由 ========== */
+        .origin-section {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .origin-content {
+            background: var(--color-bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-lg);
+        }
+
+        .origin-content p {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .origin-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .origin-content .highlight {
+            color: var(--color-accent-primary);
+            font-weight: 600;
+        }
+
+        /* ========== 弹窗 ========== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-md);
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--color-bg-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-lg);
+            width: 100%;
+            max-width: 400px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .modal-header-left {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .modal-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .modal-icon.success {
+            background: linear-gradient(135deg, var(--color-success), var(--color-success-light));
+            box-shadow: var(--shadow-success);
+        }
+
+        .modal-icon.danger {
+            background: linear-gradient(135deg, var(--color-danger), var(--color-danger-light));
+            box-shadow: var(--shadow-danger);
+        }
+
+        .modal-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            width: 28px;
+            height: 28px;
+            border: none;
+            border-radius: var(--radius-sm);
+            background: transparent;
+            color: var(--color-text-tertiary);
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--color-text-primary);
+        }
+
+        .modal-input {
+            width: 100%;
+            min-height: 100px;
+            padding: var(--spacing-md);
+            background: var(--color-bg-glass);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            color: var(--color-text-primary);
+            font-size: 14px;
+            font-family: inherit;
+            resize: none;
+            transition: all var(--transition-base);
+        }
+
+        .modal-input:focus {
+            outline: none;
+            border-color: var(--color-accent-primary);
+            background: rgba(139, 92, 246, 0.1);
+        }
+
+        .modal-input::placeholder {
+            color: var(--color-text-disabled);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-md);
+        }
+
+        .modal-actions .btn {
+            flex: 1;
+            padding: var(--spacing-sm) var(--spacing-md);
+        }
+
+        /* ========== 设置面板 ========== */
+        .settings-section {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-md);
+            background: var(--color-bg-glass);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .setting-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .setting-label {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .setting-desc {
+            font-size: 12px;
+            color: var(--color-text-tertiary);
+        }
+
+        /* 开关 */
+        .toggle {
+            width: 48px;
+            height: 28px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-full);
+            position: relative;
+            cursor: pointer;
+            transition: background var(--transition-base);
+        }
+
+        .toggle.active {
+            background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary));
+        }
+
+        .toggle::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            top: 3px;
+            left: 3px;
+            transition: transform var(--transition-base);
+        }
+
+        .toggle.active::after {
+            transform: translateX(20px);
+        }
+
+        /* 选择器 */
+        .selector {
+            display: flex;
+            gap: var(--spacing-xs);
+        }
+
+        .selector-btn {
+            padding: 6px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-sm);
+            background: transparent;
+            color: var(--color-text-tertiary);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .selector-btn.active {
+            background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary));
+            color: white;
+            border-color: transparent;
+        }
+
+        /* 时间选择 */
+        .time-input {
+            padding: 8px 12px;
+            background: var(--color-bg-glass);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-sm);
+            color: var(--color-text-primary);
+            font-size: 14px;
+        }
+
+        /* 背景选择 */
+        .bg-options {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: var(--spacing-sm);
+        }
+
+        .bg-option {
+            aspect-ratio: 1;
+            border-radius: var(--radius-md);
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .bg-option:hover {
+            transform: scale(1.05);
+        }
+
+        .bg-option.active {
+            border-color: var(--color-accent-primary);
+            box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.3);
+        }
+
+        /* 海报主题选择 */
+        .poster-themes {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: var(--spacing-sm);
+        }
+
+        @media (max-width: 480px) {
+            .poster-themes {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .poster-theme {
+            padding: var(--spacing-sm);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            text-align: center;
+        }
+
+        .poster-theme:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .poster-theme.active {
+            border-color: var(--color-accent-primary);
+            background: rgba(139, 92, 246, 0.1);
+        }
+
+        .poster-theme-preview {
+            width: 100%;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .poster-theme-name {
+            font-size: 11px;
+            color: var(--color-text-secondary);
+        }
+
+        /* ========== 引导遮罩 ========== */
+        .guide-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-lg);
+        }
+
+        .guide-overlay.show {
+            display: flex;
+        }
+
+        .guide-card {
+            background: var(--color-bg-secondary);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-xl);
+            max-width: 380px;
+            text-align: center;
+            animation: guideIn 0.5s ease;
+        }
+
+        @keyframes guideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .guide-step {
+            font-size: 12px;
+            color: var(--color-accent-primary);
+            font-weight: 600;
+            margin-bottom: var(--spacing-md);
+            letter-spacing: 0.1em;
+        }
+
+        .guide-icon {
+            font-size: 64px;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .guide-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .guide-desc {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            margin-bottom: var(--spacing-lg);
+            line-height: 1.6;
+        }
+
+        .guide-progress {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .guide-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .guide-dot.active {
+            background: var(--color-accent-primary);
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        .guide-btn {
+            width: 100%;
+            padding: var(--spacing-md);
+            border: none;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary));
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .guide-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .guide-skip {
+            margin-top: var(--spacing-md);
+            background: transparent;
+            border: none;
+            color: var(--color-text-tertiary);
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .guide-skip:hover {
+            color: var(--color-text-secondary);
+        }
+
+        /* ========== 海报区域 ========== */
+        #posterArea {
+            position: fixed;
+            left: -9999px;
+            top: -9999px;
+            width: 750px;
+            font-family: 'MiSans', sans-serif;
+        }
+
+        .poster-content {
+            padding: 48px;
+            text-align: center;
+            min-height: 500px;
+        }
+
+        /* 默认主题 */
+        .poster-theme-default .poster-content {
+            background: linear-gradient(180deg, #1E1B4B 0%, #312E81 50%, #1E1B4B 100%);
+            background-color: #1E1B4B;
+        }
+
+        .poster-theme-default .poster-title {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #A78BFA, #C4B5FD);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .poster-theme-default .poster-week {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 500;
+            margin-bottom: 32px;
+        }
+
+        .poster-theme-default .poster-table {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 16px;
+        }
+
+        .poster-theme-default .poster-quote {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(99, 102, 241, 0.3));
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        /* 清新主题 */
+        .poster-theme-fresh .poster-content {
+            background: linear-gradient(180deg, #ECFDF5 0%, #D1FAE5 50%, #ECFDF5 100%);
+            background-color: #ECFDF5;
+        }
+
+        .poster-theme-fresh .poster-title {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #10B981, #34D399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: #059669;
+            margin-bottom: 8px;
+        }
+
+        .poster-theme-fresh .poster-week {
+            font-size: 16px;
+            color: #6B7280;
+            margin-bottom: 32px;
+        }
+
+        .poster-theme-fresh .poster-table {
+            background: white;
+            border-radius: 20px;
+            padding: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .poster-theme-fresh .poster-table th {
+            color: #6B7280;
+        }
+
+        .poster-theme-fresh .poster-table td.ability-cell {
+            color: #1F2937;
+        }
+
+        .poster-theme-fresh .poster-quote {
+            background: linear-gradient(135deg, #10B981, #34D399);
+            border-radius: 16px;
+            padding: 24px;
+            color: white;
+        }
+
+        /* 温暖主题 */
+        .poster-theme-warm .poster-content {
+            background: linear-gradient(180deg, #FFF7ED 0%, #FFEDD5 50%, #FFF7ED 100%);
+            background-color: #FFF7ED;
+        }
+
+        .poster-theme-warm .poster-title {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #F97316, #FB923C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: #EA580C;
+            margin-bottom: 8px;
+        }
+
+        .poster-theme-warm .poster-week {
+            font-size: 16px;
+            color: #9A3412;
+            margin-bottom: 32px;
+        }
+
+        .poster-theme-warm .poster-table {
+            background: white;
+            border-radius: 20px;
+            padding: 16px;
+            box-shadow: 0 4px 20px rgba(249, 115, 22, 0.1);
+        }
+
+        .poster-theme-warm .poster-quote {
+            background: linear-gradient(135deg, #F97316, #FB923C);
+            border-radius: 16px;
+            padding: 24px;
+            color: white;
+        }
+
+        /* 海洋主题 */
+        .poster-theme-ocean .poster-content {
+            background: linear-gradient(180deg, #0C4A6E 0%, #0369A1 50%, #0C4A6E 100%);
+            background-color: #0C4A6E;
+        }
+
+        .poster-theme-ocean .poster-title {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #38BDF8, #7DD3FC);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .poster-theme-ocean .poster-week {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+            margin-bottom: 32px;
+        }
+
+        .poster-theme-ocean .poster-table {
+            background: rgba(56, 189, 248, 0.1);
+            border-radius: 20px;
+            padding: 16px;
+        }
+
+        .poster-theme-ocean .poster-quote {
+            background: linear-gradient(135deg, #0EA5E9, #38BDF8);
+            border-radius: 16px;
+            padding: 24px;
+            color: white;
+        }
+
+        /* 彩虹主题 */
+        .poster-theme-rainbow .poster-content {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FFA94D 20%, #FFE066 40%, #69DB7C 60%, #4DABF7 80%, #9775FA 100%);
+            background-color: #4DABF7;
+        }
+
+        .poster-theme-rainbow .poster-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            margin-bottom: 8px;
+        }
+
+        .poster-theme-rainbow .poster-week {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            margin-bottom: 32px;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .poster-theme-rainbow .poster-table {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+        }
+
+        .poster-theme-rainbow .poster-table th {
+            color: #6B7280;
+        }
+
+        .poster-theme-rainbow .poster-table td.ability-cell {
+            color: #1F2937;
+        }
+
+        .poster-theme-rainbow .poster-quote {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 24px;
+            color: #1F2937;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .poster-logo {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+
+        .poster-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 8px;
+            margin-bottom: 32px;
+        }
+
+        .poster-table th {
+            padding: 12px 8px;
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .poster-table td {
+            padding: 12px 8px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .poster-table td.ability-cell {
+            text-align: left;
+            font-size: 14px;
+            color: white;
+        }
+
+        .poster-table .check {
+            color: #10B981;
+            text-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+        }
+
+        .poster-table .cross {
+            color: #F43F5E;
+            text-shadow: 0 0 20px rgba(244, 63, 94, 0.5);
+        }
+
+        .poster-quote p {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .poster-footer {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.4);
+            letter-spacing: 0.05em;
+        }
+
+        /* ========== 响应式 ========== */
+        @media (min-width: 768px) {
+            .abilities-grid {
+                grid-template-columns: repeat(7, 1fr);
+                gap: var(--spacing-md);
+            }
+            
+            .ability-input {
+                font-size: 13px;
+                padding: var(--spacing-md);
+            }
+            
+            .cell {
+                height: 56px;
+                font-size: 22px;
+            }
+            
+            .actions-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .btn-primary {
+                grid-column: span 1;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景图片 -->
+    <div class="bg-image bg-default" id="bgImage"></div>
+    
+    <!-- 毛玻璃遮罩 -->
+    <div class="bg-overlay" id="bgOverlay"></div>
+    
+    <!-- 背景装饰 -->
+    <div class="bg-decoration">
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+    </div>
+
+    <!-- 主容器 -->
+    <div class="app-container">
+        <!-- 头部 -->
+        <header class="header">
+            <div class="brand">
+                <div class="brand-icon">🎯</div>
+                <div class="brand-text">
+                    <h1>刻意成长</h1>
+                    <p>Skill-Matrix Pro</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" onclick="openSettings()" title="设置">⚙️</button>
+                <nav class="week-nav" id="weekNav"></nav>
+            </div>
+        </header>
+
+        <!-- 统计卡片 -->
+        <div class="stats-card">
+            <div class="stats-info">
+                <div class="stats-date" id="statsDate"></div>
+                <div class="stats-week" id="statsWeek"></div>
+            </div>
+            <div class="stats-progress">
+                <div class="stat-item">
+                    <div class="stat-value success" id="checkCount">0</div>
+                    <div class="stat-label">完成</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value danger" id="crossCount">0</div>
+                    <div class="stat-label">改进</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 快速操作 -->
+        <div class="quick-actions">
+            <button class="quick-btn" onclick="quickFillToday()">
+                <span class="icon">⚡</span>
+                快速填写今天
+            </button>
+            <button class="quick-btn" onclick="clearToday()">
+                <span class="icon">🗑️</span>
+                清除今天
+            </button>
+        </div>
+
+        <!-- 能力设置 -->
+        <section class="abilities-section">
+            <div class="section-header">
+                <div class="section-icon">⚡</div>
+                <h2 class="section-title">设置7项核心能力</h2>
+            </div>
+            <div class="abilities-grid" id="abilitiesGrid"></div>
+        </section>
+
+        <!-- 矩阵表格 -->
+        <section class="matrix-section">
+            <table class="matrix-table">
+                <thead>
+                    <tr>
+                        <th class="ability-col">
+                            <span class="th-icon">🎯</span>
+                            <span class="th-text">能力</span>
+                        </th>
+                        <th>
+                            <span class="th-icon">📅</span>
+                            <span class="th-text">Mon</span>
+                        </th>
+                        <th>
+                            <span class="th-icon">📅</span>
+                            <span class="th-text">Tue</span>
+                        </th>
+                        <th>
+                            <span class="th-icon">📅</span>
+                            <span class="th-text">Wed</span>
+                        </th>
+                        <th>
+                            <span class="th-icon">📅</span>
+                            <span class="th-text">Thu</span>
+                        </th>
+                        <th>
+                            <span class="th-icon">📅</span>
+                            <span class="th-text">Fri</span>
+                        </th>
+                        <th>
+                            <span class="th-icon">🎉</span>
+                            <span class="th-text">Sat</span>
+                        </th>
+                        <th>
+                            <span class="th-icon">🌟</span>
+                            <span class="th-text">Sun</span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody id="matrixBody"></tbody>
+            </table>
+            
+            <!-- 操作提示 -->
+            <div class="matrix-tips">
+                <div class="tip-item">
+                    <span class="tip-action">单击</span>
+                    <span class="tip-result">打钩 ✓ 记录练习</span>
+                </div>
+                <div class="tip-item">
+                    <span class="tip-action">双击</span>
+                    <span class="tip-result">打叉 ✗ 记录改进</span>
+                </div>
+                <div class="tip-item">
+                    <span class="tip-action">长按</span>
+                    <span class="tip-result">清除状态</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 操作按钮 -->
+        <div class="actions-grid">
+            <button class="btn btn-primary" onclick="openPosterModal()">
+                <span>📸</span> 生成复盘海报
+            </button>
+            <button class="btn btn-secondary" onclick="resetWeek()">
+                <span>🔄</span> 重置本周
+            </button>
+            <button class="btn btn-secondary" onclick="exportData()">
+                <span>💾</span> 导出
+            </button>
+        </div>
+
+        <!-- 历史记录 -->
+        <section class="history-section">
+            <div class="section-header">
+                <div class="section-icon">📊</div>
+                <h2 class="section-title">最近4周</h2>
+            </div>
+            <div class="history-grid" id="historyGrid"></div>
+        </section>
+
+        <!-- 工具缘由 -->
+        <section class="origin-section">
+            <div class="section-header">
+                <div class="section-icon">💡</div>
+                <h2 class="section-title">设计理念</h2>
+            </div>
+            <div class="origin-content">
+                <p>本工具灵感源自<span class="highlight">富兰克林美德修炼表</span></p>
+                <p>富兰克林在1726年发明此法，每周专注一项美德，用表格打点记录，逐周循环修炼13项美德，最终成就非凡人生。</p>
+                <p>我们将此法数字化，助你<span class="highlight">日拱一卒，功不唐捐</span></p>
+            </div>
+        </section>
+    </div>
+
+    <!-- 内容弹窗 -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-header-left">
+                    <div class="modal-icon" id="modalIcon">✓</div>
+                    <h3 class="modal-title" id="modalTitle">填写内容</h3>
+                </div>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <textarea class="modal-input" id="modalInput" placeholder="请输入..."></textarea>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal()">取消</button>
+                <button class="btn btn-primary" onclick="saveContent()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 设置弹窗 -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-header-left">
+                    <div class="modal-icon" style="background: linear-gradient(135deg, #6366F1, #8B5CF6);">⚙️</div>
+                    <h3 class="modal-title">设置</h3>
+                </div>
+                <button class="modal-close" onclick="closeSettings()">×</button>
+            </div>
+            
+            <div class="settings-section">
+                <!-- 主题切换 -->
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <span class="setting-label">深色模式</span>
+                        <span class="setting-desc">切换明暗主题</span>
+                    </div>
+                    <div class="toggle active" id="themeToggle" onclick="toggleTheme()"></div>
+                </div>
+                
+                <!-- 音效 -->
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <span class="setting-label">音效反馈</span>
+                        <span class="setting-desc">打钩/打叉时播放音效</span>
+                    </div>
+                    <div class="toggle" id="soundToggle" onclick="toggleSound()"></div>
+                </div>
+                
+                <!-- 每日提醒 -->
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <span class="setting-label">每日提醒</span>
+                        <span class="setting-desc">设置复盘提醒时间</span>
+                    </div>
+                    <input type="time" class="time-input" id="reminderTime" value="22:00" onchange="setReminder()">
+                </div>
+                
+                <!-- 背景选择 -->
+                <div class="setting-item" style="flex-direction: column; align-items: stretch;">
+                    <div class="setting-info" style="margin-bottom: 12px;">
+                        <span class="setting-label">背景图片</span>
+                        <span class="setting-desc">选择预设背景或上传自定义图片</span>
+                    </div>
+                    <div class="bg-options" id="bgOptions">
+                        <div class="bg-option active" data-bg="default" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=200&q=60');" onclick="selectBg('default')"></div>
+                        <div class="bg-option" data-bg="sunrise" style="background-image: url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=200&q=60');" onclick="selectBg('sunrise')"></div>
+                        <div class="bg-option" data-bg="mountain" style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=200&q=60');" onclick="selectBg('mountain')"></div>
+                        <div class="bg-option" data-bg="ocean" style="background-image: url('https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=200&q=60');" onclick="selectBg('ocean')"></div>
+                        <div class="bg-option" data-bg="forest" style="background-image: url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=200&q=60');" onclick="selectBg('forest')"></div>
+                    </div>
+                    <div style="margin-top: 12px;">
+                        <input type="file" id="customBgInput" accept="image/*" style="display: none;" onchange="handleCustomBg(event)">
+                        <button class="btn btn-secondary" onclick="document.getElementById('customBgInput').click()" style="width: 100%;">
+                            📷 上传自定义背景
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 海报主题选择弹窗 -->
+    <div class="modal-overlay" id="posterModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-header-left">
+                    <div class="modal-icon" style="background: linear-gradient(135deg, #F97316, #FBBF24);">📸</div>
+                    <h3 class="modal-title">选择海报风格</h3>
+                </div>
+                <button class="modal-close" onclick="closePosterModal()">×</button>
+            </div>
+            
+            <div class="poster-themes" style="margin-bottom: 16px;">
+                <div class="poster-theme active" data-theme="default" onclick="selectPosterTheme('default')">
+                    <div class="poster-theme-preview" style="background: linear-gradient(135deg, #1E1B4B, #312E81);"></div>
+                    <span class="poster-theme-name">深邃</span>
+                </div>
+                <div class="poster-theme" data-theme="fresh" onclick="selectPosterTheme('fresh')">
+                    <div class="poster-theme-preview" style="background: linear-gradient(135deg, #ECFDF5, #D1FAE5);"></div>
+                    <span class="poster-theme-name">清新</span>
+                </div>
+                <div class="poster-theme" data-theme="warm" onclick="selectPosterTheme('warm')">
+                    <div class="poster-theme-preview" style="background: linear-gradient(135deg, #FFF7ED, #FFEDD5);"></div>
+                    <span class="poster-theme-name">温暖</span>
+                </div>
+                <div class="poster-theme" data-theme="ocean" onclick="selectPosterTheme('ocean')">
+                    <div class="poster-theme-preview" style="background: linear-gradient(135deg, #0C4A6E, #0369A1);"></div>
+                    <span class="poster-theme-name">海洋</span>
+                </div>
+                <div class="poster-theme" data-theme="rainbow" onclick="selectPosterTheme('rainbow')">
+                    <div class="poster-theme-preview" style="background: linear-gradient(135deg, #FF6B6B, #FFE066, #4DABF7, #9775FA);"></div>
+                    <span class="poster-theme-name">彩虹</span>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" onclick="generatePoster()" style="width: 100%;">
+                生成海报并下载
+            </button>
+        </div>
+    </div>
+
+    <!-- 引导遮罩 -->
+    <div class="guide-overlay" id="guideOverlay">
+        <div class="guide-card">
+            <div class="guide-step">步骤 <span id="guideStepNum">1</span> / 3</div>
+            <div class="guide-icon" id="guideIcon">👆</div>
+            <h2 class="guide-title" id="guideTitle">单击打钩</h2>
+            <p class="guide-desc" id="guideDesc">单击任意格子，打钩 ✓ 记录你今天的刻意练习内容</p>
+            <div class="guide-progress">
+                <div class="guide-dot active" id="guideDot1"></div>
+                <div class="guide-dot" id="guideDot2"></div>
+                <div class="guide-dot" id="guideDot3"></div>
+            </div>
+            <button class="guide-btn" id="guideBtn" onclick="nextGuideStep()">下一步</button>
+            <button class="guide-skip" onclick="skipGuide()">跳过引导</button>
+        </div>
+    </div>
+
+    <!-- 海报区域 -->
+    <div id="posterArea">
+        <div class="poster-content poster-theme-default" id="posterContent">
+            <div class="poster-logo">🎯</div>
+            <h1 class="poster-title">刻意成长七阶表</h1>
+            <p class="poster-week" id="posterWeek"></p>
+            <table class="poster-table">
+                <thead>
+                    <tr>
+                        <th>能力</th>
+                        <th>Mon</th>
+                        <th>Tue</th>
+                        <th>Wed</th>
+                        <th>Thu</th>
+                        <th>Fri</th>
+                        <th>Sat</th>
+                        <th>Sun</th>
+                    </tr>
+                </thead>
+                <tbody id="posterBody"></tbody>
+            </table>
+            <div class="poster-quote">
+                <p id="posterQuote"></p>
+            </div>
+            <p class="poster-footer">Skill-Matrix Pro | 日拱一卒，功不唐捐</p>
+        </div>
+    </div>
+
+    <script>
+        // ========== 数据配置 ==========
+        const quotes = [
+            "每一次坚持，都在塑造更好的自己。",
+            "不求完美，只求进步。",
+            "小步快跑，终将抵达远方。",
+            "今天的努力，是明天的底气。",
+            "慢慢来，比较快。",
+            "日拱一卒，功不唐捐。",
+            "你正在成为自己想成为的人。",
+            "能力像肌肉，越练越强。",
+            "坚持，是最安静的力量。"
+        ];
+
+        const defaultAbilities = ['早起', '冥想', '阅读', '运动', '写作', '复盘', '早睡'];
+
+        const abilityIcons = {
+            '早起': '🌅', '冥想': '🧘', '阅读': '📚', '运动': '🏃', '写作': '✍️',
+            '复盘': '📝', '早睡': '🌙', '学习': '📖', '英语': '🔤', '编程': '💻',
+            '健身': '💪', '绘画': '🎨', '音乐': '🎵', '理财': '💰', '社交': '🤝',
+            '沟通': '💬', '演讲': '🎤', '思考': '🧠', '计划': '📋'
+        };
+
+        // 每个技能行打钩后显示的不同图标（按行号1-7）
+        const checkIcons = ['🔥', '💪', '⭐', '🎯', '🚀', '💎', '✨'];
+        // 每个技能行打叉后显示的不同图标（按行号1-7）
+        const crossIcons = ['🔧', '💭', '🌱', '📍', '🔨', '🔮', '💡'];
+
+        function getCheckIcon(rowIndex) {
+            return checkIcons[rowIndex] || '✓';
+        }
+
+        function getCrossIcon(rowIndex) {
+            return crossIcons[rowIndex] || '✗';
+        }
+
+        function getAbilityIcon(name) {
+            return abilityIcons[name] || '⭐';
+        }
+
+        // ========== 状态管理 ==========
+        let allData = {};
+        let abilities = [...defaultAbilities];
+        let currentWeekKey = '';
+        let weekData = {};
+        let currentCell = null;
+        let settings = {
+            theme: 'dark',
+            sound: false,
+            bg: 'default',
+            posterTheme: 'default',
+            reminder: '22:00'
+        };
+        let guideStep = 0;
+
+        const guideSteps = [
+            { icon: '👆', title: '单击打钩', desc: '单击任意格子，打钩 ✓ 记录你今天的刻意练习内容' },
+            { icon: '👆👆', title: '双击打叉', desc: '双击格子，打叉 ✗ 记录需要改进的地方和计划' },
+            { icon: '🎉', title: '开始成长', desc: '现在就开始记录你的成长吧！数据会自动保存在本地' }
+        ];
+
+        // ========== 音效 ==========
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            if (!settings.sound) return;
+            
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            if (type === 'check') {
+                oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(1200, audioContext.currentTime + 0.1);
+            } else {
+                oscillator.frequency.setValueAtTime(400, audioContext.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(200, audioContext.currentTime + 0.1);
+            }
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.2);
+        }
+
+        // ========== 粒子效果 ==========
+        function createParticles(element, type) {
+            const rect = element.getBoundingClientRect();
+            const container = document.createElement('div');
+            container.className = 'particle-container';
+            container.style.left = rect.left + rect.width / 2 + 'px';
+            container.style.top = rect.top + rect.height / 2 + 'px';
+            document.body.appendChild(container);
+
+            const colors = type === 'check' 
+                ? ['#10B981', '#34D399', '#6EE7B7', '#A7F3D0'] 
+                : ['#F43F5E', '#FB7185', '#FDA4AF', '#FECDD3'];
+
+            for (let i = 0; i < 12; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.setProperty('--tx', (Math.random() - 0.5) * 100 + 'px');
+                particle.style.setProperty('--ty', (Math.random() - 0.5) * 100 + 'px');
+                container.appendChild(particle);
+            }
+
+            setTimeout(() => container.remove(), 800);
+        }
+
+        // ========== 周计算 ==========
+        function getWeekKey(date = new Date()) {
+            const start = new Date(date.getFullYear(), 0, 1);
+            const diff = date - start;
+            const oneWeek = 604800000;
+            const weekNum = Math.ceil((diff + start.getDay() * 86400000) / oneWeek);
+            return `${date.getFullYear()}-W${String(weekNum).padStart(2, '0')}`;
+        }
+
+        function getWeekInfo(weekKey) {
+            const [year, week] = weekKey.split('-W');
+            const simple = new Date(year, 0, 1 + (week - 1) * 7);
+            const monday = new Date(simple);
+            monday.setDate(simple.getDate() - simple.getDay() + 1);
+            return { year, week, monday };
+        }
+
+        function getRecentWeeks() {
+            const weeks = [];
+            const now = new Date();
+            for (let i = 0; i < 4; i++) {
+                const date = new Date(now);
+                date.setDate(date.getDate() - i * 7);
+                weeks.push(getWeekKey(date));
+            }
+            return weeks;
+        }
+
+        function getTodayDayIndex() {
+            const day = new Date().getDay();
+            return day === 0 ? 6 : day - 1; // 0=周日, 转换为 6
+        }
+
+        // ========== 初始化 ==========
+        function init() {
+            loadSettings();
+            currentWeekKey = getWeekKey();
+            loadData();
+            
+            // 检查是否需要引导
+            if (!localStorage.getItem('guideCompleted')) {
+                showGuide();
+            }
+            
+            applySettings();
+            renderWeekNav();
+            renderAbilities();
+            renderMatrix();
+            renderHistory();
+            updateStats();
+            setupReminder();
+        }
+
+        // ========== 设置相关 ==========
+        function loadSettings() {
+            const saved = localStorage.getItem('skillMatrixSettings');
+            if (saved) {
+                settings = { ...settings, ...JSON.parse(saved) };
+            }
+        }
+
+        function saveSettings() {
+            localStorage.setItem('skillMatrixSettings', JSON.stringify(settings));
+        }
+
+        function applySettings() {
+            // 主题
+            document.documentElement.setAttribute('data-theme', settings.theme);
+            document.getElementById('themeToggle').classList.toggle('active', settings.theme === 'dark');
+            
+            // 音效
+            document.getElementById('soundToggle').classList.toggle('active', settings.sound);
+            
+            // 背景
+            const bgImage = document.getElementById('bgImage');
+            if (settings.bg === 'custom' && settings.customBg) {
+                bgImage.className = 'bg-image';
+                bgImage.style.backgroundImage = `url('${settings.customBg}')`;
+                document.querySelectorAll('.bg-option').forEach(el => {
+                    el.classList.remove('active');
+                });
+            } else {
+                selectBg(settings.bg || 'default', false);
+            }
+            
+            // 提醒时间
+            document.getElementById('reminderTime').value = settings.reminder;
+        }
+
+        function toggleTheme() {
+            settings.theme = settings.theme === 'dark' ? 'light' : 'dark';
+            saveSettings();
+            applySettings();
+        }
+
+        function toggleSound() {
+            settings.sound = !settings.sound;
+            saveSettings();
+            applySettings();
+            
+            // 解锁音频上下文
+            if (settings.sound && audioContext.state === 'suspended') {
+                audioContext.resume();
+            }
+        }
+
+        function selectBg(bg, save = true) {
+            settings.bg = bg;
+            settings.customBg = null; // 清除自定义背景
+            const bgImage = document.getElementById('bgImage');
+            bgImage.className = `bg-image bg-${bg}`;
+            bgImage.style.backgroundImage = ''; // 清除内联样式
+            
+            document.querySelectorAll('.bg-option').forEach(el => {
+                el.classList.toggle('active', el.dataset.bg === bg);
+            });
+            
+            if (save) saveSettings();
+        }
+
+        function handleCustomBg(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            // 检查文件大小（限制5MB）
+            if (file.size > 5 * 1024 * 1024) {
+                alert('图片大小不能超过5MB');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const bgImage = document.getElementById('bgImage');
+                bgImage.className = 'bg-image';
+                bgImage.style.backgroundImage = `url('${e.target.result}')`;
+                
+                // 清除预设背景的选中状态
+                document.querySelectorAll('.bg-option').forEach(el => {
+                    el.classList.remove('active');
+                });
+                
+                // 保存自定义背景
+                settings.bg = 'custom';
+                settings.customBg = e.target.result;
+                saveSettings();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function setReminder() {
+            settings.reminder = document.getElementById('reminderTime').value;
+            saveSettings();
+            setupReminder();
+        }
+
+        function setupReminder() {
+            if (!settings.reminder) return;
+            
+            // 检查浏览器是否支持通知
+            if ('Notification' in window) {
+                if (Notification.permission === 'default') {
+                    Notification.requestPermission();
+                }
+            }
+        }
+
+        function checkReminder() {
+            const now = new Date();
+            const currentTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            
+            if (currentTime === settings.reminder && Notification.permission === 'granted') {
+                new Notification('刻意成长提醒', {
+                    body: '时间到了！快来记录今天的成长吧 🎯',
+                    icon: '🎯'
+                });
+            }
+        }
+
+        // 每分钟检查提醒
+        setInterval(checkReminder, 60000);
+
+        // ========== 数据管理 ==========
+        function loadData() {
+            const saved = localStorage.getItem('skillMatrixPro');
+            if (saved) {
+                allData = JSON.parse(saved);
+                const recentWeeks = getRecentWeeks();
+                const newData = {};
+                recentWeeks.forEach(w => {
+                    if (allData[w]) newData[w] = allData[w];
+                });
+                allData = newData;
+            }
+
+            if (allData[currentWeekKey]) {
+                weekData = allData[currentWeekKey].weekData || {};
+                abilities = allData[currentWeekKey].abilities || [...defaultAbilities];
+            } else {
+                weekData = {};
+                abilities = [...defaultAbilities];
+            }
+        }
+
+        function saveData() {
+            allData[currentWeekKey] = {
+                abilities: abilities,
+                weekData: weekData,
+                updatedAt: new Date().toISOString()
+            };
+            localStorage.setItem('skillMatrixPro', JSON.stringify(allData));
+        }
+
+        // ========== 引导 ==========
+        function showGuide() {
+            guideStep = 0;
+            updateGuideContent();
+            document.getElementById('guideOverlay').classList.add('show');
+        }
+
+        function updateGuideContent() {
+            const step = guideSteps[guideStep];
+            document.getElementById('guideStepNum').textContent = guideStep + 1;
+            document.getElementById('guideIcon').textContent = step.icon;
+            document.getElementById('guideTitle').textContent = step.title;
+            document.getElementById('guideDesc').textContent = step.desc;
+            
+            for (let i = 1; i <= 3; i++) {
+                document.getElementById(`guideDot${i}`).classList.toggle('active', i === guideStep + 1);
+            }
+            
+            document.getElementById('guideBtn').textContent = guideStep === 2 ? '开始使用' : '下一步';
+        }
+
+        function nextGuideStep() {
+            guideStep++;
+            if (guideStep >= 3) {
+                skipGuide();
+            } else {
+                updateGuideContent();
+            }
+        }
+
+        function skipGuide() {
+            localStorage.setItem('guideCompleted', 'true');
+            document.getElementById('guideOverlay').classList.remove('show');
+        }
+
+        // ========== 渲染 ==========
+        function renderWeekNav() {
+            const nav = document.getElementById('weekNav');
+            const weeks = getRecentWeeks();
+            
+            nav.innerHTML = weeks.map(w => {
+                const info = getWeekInfo(w);
+                const isActive = w === currentWeekKey;
+                return `<button class="week-nav-btn ${isActive ? 'active' : ''}" onclick="switchWeek('${w}')">${info.week}</button>`;
+            }).join('');
+        }
+
+        function renderAbilities() {
+            const grid = document.getElementById('abilitiesGrid');
+            grid.innerHTML = '';
+            
+            for (let i = 0; i < 7; i++) {
+                const item = document.createElement('div');
+                item.className = 'ability-item';
+                const icon = getAbilityIcon(abilities[i] || '');
+                item.innerHTML = `
+                    <span class="ability-num">${i + 1}</span>
+                    <div class="ability-preview-icon" id="iconPreview${i}">${icon}</div>
+                    <div class="ability-input-wrapper">
+                        <input type="text" class="ability-input" maxlength="5" id="ability${i}" value="${abilities[i] || ''}" placeholder="能力">
+                    </div>
+                `;
+                grid.appendChild(item);
+
+                const input = item.querySelector('input');
+                input.addEventListener('input', () => {
+                    const iconEl = document.getElementById(`iconPreview${i}`);
+                    iconEl.textContent = getAbilityIcon(input.value.trim());
+                });
+                input.addEventListener('change', () => {
+                    abilities[i] = input.value.trim();
+                    saveData();
+                    renderMatrix();
+                    updateStats();
+                });
+            }
+        }
+
+        function switchWeek(weekKey) {
+            currentWeekKey = weekKey;
+            loadData();
+            renderWeekNav();
+            renderAbilities();
+            renderMatrix();
+            renderHistory();
+            updateStats();
+        }
+
+        function updateStats() {
+            const info = getWeekInfo(currentWeekKey);
+            document.getElementById('statsDate').textContent = 
+                `${info.monday.getMonth() + 1}月${info.monday.getDate()}日起`;
+            document.getElementById('statsWeek').textContent = 
+                `${info.year}年第${parseInt(info.week)}周`;
+
+            const checks = Object.values(weekData).filter(d => d.status === 'check').length;
+            const crosses = Object.values(weekData).filter(d => d.status === 'cross').length;
+            
+            document.getElementById('checkCount').textContent = checks;
+            document.getElementById('crossCount').textContent = crosses;
+        }
+
+        function renderMatrix() {
+            const tbody = document.getElementById('matrixBody');
+            tbody.innerHTML = '';
+
+            abilities.forEach((ability, aIndex) => {
+                if (!ability) return;
+                
+                const tr = document.createElement('tr');
+                
+                const tdAbility = document.createElement('td');
+                tdAbility.className = 'matrix-ability';
+                tdAbility.innerHTML = `<span class="ability-icon">${getAbilityIcon(ability)}</span>${ability}`;
+                tr.appendChild(tdAbility);
+
+                for (let day = 0; day < 7; day++) {
+                    const td = document.createElement('td');
+                    const cell = document.createElement('div');
+                    cell.className = 'cell';
+                    cell.dataset.ability = aIndex;
+                    cell.dataset.day = day;
+
+                    const key = `${aIndex}-${day}`;
+                    if (weekData[key]) {
+                        const data = weekData[key];
+                        cell.textContent = data.status === 'check' ? getCheckIcon(aIndex) : getCrossIcon(aIndex);
+                        cell.classList.add(data.status === 'check' ? 'checked' : 'crossed');
+                        if (data.content) {
+                            cell.classList.add('has-note');
+                            cell.title = data.content;
+                        }
+                    }
+
+                    // 单击
+                    let clickTimer = null;
+                    let longPressTimer = null;
+
+                    cell.addEventListener('mousedown', () => {
+                        longPressTimer = setTimeout(() => {
+                            clearCell(aIndex, day);
+                        }, 500);
+                    });
+
+                    cell.addEventListener('mouseup', () => {
+                        clearTimeout(longPressTimer);
+                    });
+
+                    cell.addEventListener('click', function() {
+                        if (clickTimer) {
+                            clearTimeout(clickTimer);
+                            clickTimer = null;
+                            return;
+                        }
+                        clickTimer = setTimeout(() => {
+                            handleCellClick(aIndex, day, 'check');
+                            clickTimer = null;
+                        }, 250);
+                    });
+
+                    cell.addEventListener('dblclick', function() {
+                        clearTimeout(longPressTimer);
+                        if (clickTimer) {
+                            clearTimeout(clickTimer);
+                            clickTimer = null;
+                        }
+                        handleCellClick(aIndex, day, 'cross');
+                    });
+
+                    td.appendChild(cell);
+                    tr.appendChild(td);
+                }
+
+                tbody.appendChild(tr);
+            });
+        }
+
+        function renderHistory() {
+            const grid = document.getElementById('historyGrid');
+            const weeks = getRecentWeeks();
+            
+            grid.innerHTML = weeks.map(w => {
+                const info = getWeekInfo(w);
+                const data = allData[w]?.weekData || {};
+                const checks = Object.values(data).filter(d => d.status === 'check').length;
+                const isActive = w === currentWeekKey;
+                
+                return `<div class="history-card ${isActive ? 'active' : ''}" onclick="switchWeek('${w}')">
+                    <div class="history-week">W${info.week}</div>
+                    <div class="history-count">${checks}✓</div>
+                </div>`;
+            }).join('');
+        }
+
+        // ========== 单元格操作 ==========
+        function handleCellClick(abilityIndex, dayIndex, status) {
+            const key = `${abilityIndex}-${dayIndex}`;
+            currentCell = { key, status, abilityIndex, dayIndex };
+
+            const icon = document.getElementById('modalIcon');
+            if (status === 'check') {
+                icon.textContent = '✓';
+                icon.className = 'modal-icon success';
+                document.getElementById('modalTitle').textContent = `${abilities[abilityIndex]} - 练习内容`;
+                document.getElementById('modalInput').placeholder = '今天刻意练习了什么？';
+            } else {
+                icon.textContent = '✗';
+                icon.className = 'modal-icon danger';
+                document.getElementById('modalTitle').textContent = `${abilities[abilityIndex]} - 改进方法`;
+                document.getElementById('modalInput').placeholder = '准备怎么改进？';
+            }
+            
+            document.getElementById('modalInput').value = weekData[key]?.content || '';
+            document.getElementById('modalOverlay').classList.add('show');
+            document.getElementById('modalInput').focus();
+        }
+
+        function clearCell(abilityIndex, dayIndex) {
+            const key = `${abilityIndex}-${dayIndex}`;
+            delete weekData[key];
+            saveData();
+            renderMatrix();
+            updateStats();
+            renderHistory();
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('show');
+            currentCell = null;
+        }
+
+        function saveContent() {
+            const content = document.getElementById('modalInput').value.trim();
+            
+            if (currentCell) {
+                weekData[currentCell.key] = {
+                    status: currentCell.status,
+                    content: content
+                };
+                saveData();
+                
+                // 播放音效和粒子效果
+                const cell = document.querySelector(`.cell[data-ability="${currentCell.abilityIndex}"][data-day="${currentCell.dayIndex}"]`);
+                if (cell) {
+                    playSound(currentCell.status);
+                    createParticles(cell, currentCell.status);
+                }
+                
+                renderMatrix();
+                updateStats();
+                renderHistory();
+            }
+            
+            closeModal();
+        }
+
+        // ========== 快速操作 ==========
+        function quickFillToday() {
+            const today = getTodayDayIndex();
+            abilities.forEach((ability, aIndex) => {
+                if (!ability) return;
+                const key = `${aIndex}-${today}`;
+                if (!weekData[key]) {
+                    handleCellClick(aIndex, today, 'check');
+                }
+            });
+        }
+
+        function clearToday() {
+            if (!confirm('确定要清除今天所有记录吗？')) return;
+            
+            const today = getTodayDayIndex();
+            abilities.forEach((ability, aIndex) => {
+                if (!ability) return;
+                const key = `${aIndex}-${today}`;
+                delete weekData[key];
+            });
+            saveData();
+            renderMatrix();
+            updateStats();
+            renderHistory();
+        }
+
+        // ========== 设置弹窗 ==========
+        function openSettings() {
+            document.getElementById('settingsModal').classList.add('show');
+        }
+
+        function closeSettings() {
+            document.getElementById('settingsModal').classList.remove('show');
+        }
+
+        // ========== 海报相关 ==========
+        function openPosterModal() {
+            document.getElementById('posterModal').classList.add('show');
+        }
+
+        function closePosterModal() {
+            document.getElementById('posterModal').classList.remove('show');
+        }
+
+        function selectPosterTheme(theme) {
+            settings.posterTheme = theme;
+            saveSettings();
+            
+            document.querySelectorAll('.poster-theme').forEach(el => {
+                el.classList.toggle('active', el.dataset.theme === theme);
+            });
+        }
+
+        function generatePoster() {
+            closePosterModal();
+            
+            const info = getWeekInfo(currentWeekKey);
+
+            document.getElementById('posterWeek').textContent = 
+                `${info.year}年第${parseInt(info.week)}周 | ${info.monday.getMonth() + 1}月${info.monday.getDate()}日起`;
+
+            // 应用主题
+            const posterContent = document.getElementById('posterContent');
+            posterContent.className = `poster-content poster-theme-${settings.posterTheme}`;
+
+            const tbody = document.getElementById('posterBody');
+            tbody.innerHTML = '';
+
+            abilities.forEach((ability, aIndex) => {
+                if (!ability) return;
+                
+                const tr = document.createElement('tr');
+                
+                const tdAbility = document.createElement('td');
+                tdAbility.className = 'ability-cell';
+                tdAbility.textContent = ability;
+                tr.appendChild(tdAbility);
+
+                for (let day = 0; day < 7; day++) {
+                    const td = document.createElement('td');
+                    const key = `${aIndex}-${day}`;
+                    
+                    if (weekData[key]) {
+                        const data = weekData[key];
+                        td.textContent = data.status === 'check' ? getCheckIcon(aIndex) : getCrossIcon(aIndex);
+                        td.className = data.status === 'check' ? 'check' : 'cross';
+                    }
+                    
+                    tr.appendChild(td);
+                }
+
+                tbody.appendChild(tr);
+            });
+
+            const quote = quotes[Math.floor(Math.random() * quotes.length)];
+            document.getElementById('posterQuote').textContent = `"${quote}"`;
+
+            const posterArea = document.getElementById('posterArea');
+            posterArea.style.position = 'static';
+            posterArea.style.left = '0';
+            posterArea.style.top = '0';
+
+            if (typeof html2canvas === 'undefined') {
+                const script = document.createElement('script');
+                script.src = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
+                script.onload = () => capturePoster(info);
+                document.head.appendChild(script);
+            } else {
+                capturePoster(info);
+            }
+        }
+
+        function capturePoster(info) {
+            const posterArea = document.getElementById('posterArea');
+            
+            // 根据主题设置背景色
+            let bgColor = '#1E1B4B'; // 默认深色
+            if (settings.posterTheme === 'fresh') {
+                bgColor = '#ECFDF5';
+            } else if (settings.posterTheme === 'warm') {
+                bgColor = '#FFF7ED';
+            } else if (settings.posterTheme === 'ocean') {
+                bgColor = '#0C4A6E';
+            } else if (settings.posterTheme === 'rainbow') {
+                bgColor = '#4DABF7';
+            }
+            
+            html2canvas(posterArea, {
+                scale: 2,
+                backgroundColor: bgColor,
+                useCORS: true,
+                logging: false,
+                onclone: function(clonedDoc) {
+                    // 确保克隆的元素有正确的样式
+                    const clonedPoster = clonedDoc.getElementById('posterArea');
+                    if (clonedPoster) {
+                        clonedPoster.style.position = 'static';
+                        clonedPoster.style.left = '0';
+                        clonedPoster.style.top = '0';
+                    }
+                }
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `刻意成长-${info.year}W${info.week}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+
+                posterArea.style.position = 'fixed';
+                posterArea.style.left = '-9999px';
+                posterArea.style.top = '-9999px';
+            });
+        }
+
+        // ========== 其他功能 ==========
+        function resetWeek() {
+            if (confirm('确定要重置本周数据吗？')) {
+                weekData = {};
+                saveData();
+                renderMatrix();
+                updateStats();
+                renderHistory();
+            }
+        }
+
+        function exportData() {
+            const dataStr = JSON.stringify({ allData, settings }, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `刻意成长七阶表-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // 点击弹窗外部关闭
+        document.getElementById('modalOverlay').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+        document.getElementById('settingsModal').addEventListener('click', function(e) {
+            if (e.target === this) closeSettings();
+        });
+        document.getElementById('posterModal').addEventListener('click', function(e) {
+            if (e.target === this) closePosterModal();
+        });
+
+        // 启动
+        init();
+    </script>
+</body>
+</html>
